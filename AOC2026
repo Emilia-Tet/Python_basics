@@ -1,0 +1,44 @@
+grid = ''' ..#....
+....#..
+.#....#
+...#...
+#....#.
+..#....
+....#..'''
+grid = grid.strip().split()
+grid_cols = len(grid[0]) #7
+grid_rows = len(grid) # 7
+
+shapes_count = 0
+
+size=1
+
+for grid_part in range(grid_cols-1): # (0, 7)
+    for row in range(grid_rows-size):
+        for col in range(grid_cols-size):
+                # if (
+                #     grid[row][col + right_corner] == '#'
+                #     and grid[row + bottom_corner][col] == '#' 
+                #     and grid[row + bottom_corner][col + right_corner] == '#'
+                #     ):
+                    
+                if grid[row][col + size] == '#':
+                    for rotation in range(grid_part+1):
+                        print(grid_part, row, col, size,'rotation', rotation)
+                        if (row + rotation <= grid_cols
+                            and col-rotation >= 0):
+                            top_right = grid[row+rotation][col + size - rotation]
+                            bottom_left = grid[row + size - rotation][col-rotation] 
+                            bottom_right = grid[row + size - rotation][col + size]
+                        else:
+                            break
+
+                        if (
+                        top_right == '#'
+                        and bottom_left == '#' 
+                        and bottom_right == '#'
+                        ):
+                            shapes_count += 1
+    size+=1
+
+print('result', shapes_count)
